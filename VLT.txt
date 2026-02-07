@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { color: #ff4b6e; margin-bottom: 10px; }
+        p { color: #666; line-height: 1.6; }
+
+        .couple-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 5px solid #ffcad4;
+        }
+
+        .btn {
+            background-color: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        /* หัวใจตก */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4b6e;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=500" alt="Our Photo" class="couple-img">
+        
+        <h1>Happy Valentine's Day</h1>
+        <p>ขอบคุณที่อยู่ข้างกันเสมอมานะ <br> ขอให้ทุกวันของเราเป็นวันที่มีความสุขแบบนี้ตลอดไป</p>
+        
+        <button class="btn" onclick="sayLove()">กดเพื่อดูความลับ ❤️</button>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function sayLove() {
+            alert("รักที่สุดในโลกเลยจ้าาา! 🌹✨");
+        }
+    </script>
+</body>
+</html>
